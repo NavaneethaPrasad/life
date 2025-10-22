@@ -8,9 +8,13 @@ type Grid struct {
 }
 
 func NewGrid(size uint8) Grid {
+	data := make([][]bool, size) //Create outer slice
+	for i := range data {
+		data[i] = make([]bool, size) //Create inner slice
+	}
 	return Grid{
 		size: int(size),
-		data: make([][]bool, size),
+		data: data,
 	}
 }
 
