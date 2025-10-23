@@ -26,3 +26,15 @@ func TestNewGrid(t *testing.T) {
 		}
 	}
 }
+
+func TestDisplay(t *testing.T) {
+	grid := NewGrid(6)
+	grid.data[0][1] = true
+	grid.data[1][0] = true
+	grid.data[2][2] = true
+	expected := ".*....\n*.....\n..*...\n......\n......\n......\n"
+	result := Display(grid)
+	if result != expected {
+		t.Error("Expected", expected, "but got", result)
+	}
+}
