@@ -7,14 +7,19 @@ type Grid struct {
 	data [][]bool
 }
 
-func NewGrid(size uint8) Grid {
-	data := make([][]bool, size) //Create outer slice
-	for i := range data {
-		data[i] = make([]bool, size) //Create inner slice
+func NewGrid(size uint8, live ...int) Grid {
+	grid := make([][]bool, size) //Create outer slice
+	for i := range grid {
+		grid[i] = make([]bool, size) //Create inner slice
+	}
+	for i := 0; i < len(live); i = i + 2 {
+		x := live[i]
+		y := live[i+1]
+		grid[x][y] = true
 	}
 	return Grid{
 		size: int(size),
-		data: data,
+		data: grid,
 	}
 }
 
@@ -40,19 +45,32 @@ func RunGeneration(g Grid) Grid {
 	return g
 }
 
-func CountAliveNeighbour(grid, x, y uint8) uint8 {
-	return 0
+func CountAliveNeighbour(grid Grid, x, y uint8) uint8 {
+	count := 0
+	//corner cell (0,0)
+	if x == 0 && y == 0 {
+		if grid.data[x][y+1] {
+			count += 1
+		}
+		if grid.data[x][y+1] {
+			count += 1
+		}
+		if grid.data[x+1][y+1] {
+			count += 1
+		}
+	}
+	return uint8(count)
 }
 func main() {
 	grid := NewGrid(6)
 	grid.data[0][1] = true
 	grid.data[1][0] = true
 	grid.data[2][2] = true
-	//Set some cell as alive
-	fmt.Println(grid.data)
-
-	for {
-		nextGeneration := RunGeneration(grid)
-		fmt.Println(Display(nextGeneration))
-	}
+	// //Set some cell as alive
+	// fmt.Println(grid.data)
+	fmt.Println(CountAliveNeighbour(grid, 0, 0))
+	// for {
+	// 	nextGeneration := RunGeneration(grid)
+	// 	fmt.Println(Display(nextGeneration))
+	// }
 }
