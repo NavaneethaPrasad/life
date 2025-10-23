@@ -316,3 +316,54 @@ func TestCountAliveNeighbour_RightEdge(t *testing.T) {
 		t.Errorf("Expected %d alive neighbours, but got %d", expected, aliveCount)
 	}
 }
+
+func TestCountAliveNeighbour_Middle(t *testing.T) {
+	grid := NewGrid(3, 1, 1, 1, 0)
+	aliveCount := CountAliveNeighbour(grid, 1, 1)
+	expected := uint8(1)
+	if aliveCount != expected {
+		t.Errorf("Expected %d alive neighbours, but got %d", expected, aliveCount)
+	}
+	grid = NewGrid(3, 1, 1, 1, 0, 2, 0)
+	aliveCount = CountAliveNeighbour(grid, 1, 1)
+	expected = uint8(2)
+	if aliveCount != expected {
+		t.Errorf("Expected %d alive neighbours, but got %d", expected, aliveCount)
+	}
+	grid = NewGrid(3, 1, 1, 1, 0, 2, 0, 2, 1)
+	aliveCount = CountAliveNeighbour(grid, 1, 1)
+	expected = uint8(3)
+	if aliveCount != expected {
+		t.Errorf("Expected %d alive neighbours, but got %d", expected, aliveCount)
+	}
+	grid = NewGrid(3, 1, 1, 1, 0, 2, 0, 2, 1, 2, 2)
+	aliveCount = CountAliveNeighbour(grid, 1, 1)
+	expected = uint8(4)
+	if aliveCount != expected {
+		t.Errorf("Expected %d alive neighbours, but got %d", expected, aliveCount)
+	}
+	grid = NewGrid(3, 1, 1, 1, 0, 2, 0, 2, 1, 2, 2, 1, 2)
+	aliveCount = CountAliveNeighbour(grid, 1, 1)
+	expected = uint8(5)
+	if aliveCount != expected {
+		t.Errorf("Expected %d alive neighbours, but got %d", expected, aliveCount)
+	}
+	grid = NewGrid(3, 1, 1, 1, 0, 2, 0, 2, 1, 2, 2, 1, 2, 0, 2)
+	aliveCount = CountAliveNeighbour(grid, 1, 1)
+	expected = uint8(6)
+	if aliveCount != expected {
+		t.Errorf("Expected %d alive neighbours, but got %d", expected, aliveCount)
+	}
+	grid = NewGrid(3, 1, 1, 1, 0, 2, 0, 2, 1, 2, 2, 1, 2, 0, 2, 0, 1)
+	aliveCount = CountAliveNeighbour(grid, 1, 1)
+	expected = uint8(7)
+	if aliveCount != expected {
+		t.Errorf("Expected %d alive neighbours, but got %d", expected, aliveCount)
+	}
+	grid = NewGrid(3, 1, 1, 1, 0, 2, 0, 2, 1, 2, 2, 1, 2, 0, 2, 0, 1, 0, 0)
+	aliveCount = CountAliveNeighbour(grid, 1, 1)
+	expected = uint8(8)
+	if aliveCount != expected {
+		t.Errorf("Expected %d alive neighbours, but got %d", expected, aliveCount)
+	}
+}
