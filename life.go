@@ -54,11 +54,19 @@ func RunGeneration(g Grid) Grid {
 
 func CountAliveNeighbour(grid Grid, x, y uint8) uint8 {
 	count := 0
-	//corner cell (0,0)
+	s := uint8(grid.size) - 1
+	//topLeftCorner cell (0,0)
 	if x == 0 && y == 0 {
 		count += b2i(grid.data[x][y+1])
 		count += b2i(grid.data[x+1][y])
 		count += b2i(grid.data[x+1][y+1])
+	}
+
+	//TopRightCorner cell (0,2)
+	if x == 0 && y == s {
+		count += b2i(grid.data[x][y-1])
+		count += b2i(grid.data[x+1][y])
+		count += b2i(grid.data[x+1][y-1])
 	}
 	return uint8(count)
 }
