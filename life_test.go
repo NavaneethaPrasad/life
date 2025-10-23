@@ -154,3 +154,46 @@ func TestCountAliveNeighbour_BottomRightCorner(t *testing.T) {
 		t.Errorf("Expected %d but got %d", expected, aliveCount)
 	}
 }
+
+func TestCountAliveNeighbour_TopEdge(t *testing.T) {
+	grid := NewGrid(3, 0, 1, 0, 0)
+	aliveCount := CountAliveNeighbour(grid, 0, 1)
+	expected := uint8(1)
+
+	if aliveCount != expected {
+		t.Errorf("Expected %d but got %d", expected, aliveCount)
+	}
+
+	grid = NewGrid(3, 0, 1, 0, 0, 1, 0)
+	aliveCount = CountAliveNeighbour(grid, 0, 1)
+	expected = uint8(2)
+
+	if aliveCount != expected {
+		t.Errorf("Expected %d but got %d", expected, aliveCount)
+	}
+
+	grid = NewGrid(3, 0, 1, 0, 0, 1, 0, 1, 1)
+	aliveCount = CountAliveNeighbour(grid, 0, 1)
+	expected = uint8(3)
+
+	if aliveCount != expected {
+		t.Errorf("Expected %d but got %d", expected, aliveCount)
+	}
+
+	grid = NewGrid(3, 0, 1, 0, 0, 1, 0, 1, 1, 1, 2)
+	aliveCount = CountAliveNeighbour(grid, 0, 1)
+	expected = uint8(4)
+
+	if aliveCount != expected {
+		t.Errorf("Expected %d but got %d", expected, aliveCount)
+	}
+
+	grid = NewGrid(3, 0, 1, 0, 0, 1, 0, 1, 1, 1, 2, 0, 2)
+	aliveCount = CountAliveNeighbour(grid, 0, 1)
+	expected = uint8(5)
+
+	if aliveCount != expected {
+		t.Errorf("Expected %d but got %d", expected, aliveCount)
+	}
+
+}
