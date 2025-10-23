@@ -19,7 +19,18 @@ func NewGrid(size uint8) Grid {
 }
 
 func Display(g Grid) string {
-	return "hello"
+	result := ""
+	for _, row := range g.data {
+		for _, cell := range row {
+			if cell {
+				result += "*"
+			} else {
+				result += "."
+			}
+		}
+		result += "\n"
+	}
+	return result
 }
 
 func RunGeneration(g Grid) Grid {
@@ -34,8 +45,12 @@ func CountAliveNeighbour(grid, x, y uint8) uint8 {
 }
 func main() {
 	grid := NewGrid(6)
+	grid.data[0][1] = true
+	grid.data[1][0] = true
+	grid.data[2][2] = true
 	//Set some cell as alive
 	fmt.Println(grid.data)
+
 	for {
 		nextGeneration := RunGeneration(grid)
 		fmt.Println(Display(nextGeneration))
