@@ -89,6 +89,14 @@ func CountAliveNeighbour(grid Grid, x, y uint8) uint8 {
 		count += b2i(grid.data[x+1][y+1])
 		count += b2i(grid.data[x][y+1])
 	}
+
+	if y == 0 && x > 0 && x < s {
+		count += b2i(grid.data[x+1][y])
+		count += b2i(grid.data[x+1][y+1])
+		count += b2i(grid.data[x][y+1])
+		count += b2i(grid.data[x-1][y+1])
+		count += b2i(grid.data[x-1][y])
+	}
 	return uint8(count)
 }
 func main() {
