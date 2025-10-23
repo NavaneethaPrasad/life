@@ -32,10 +32,10 @@ func TestNewGrid(t *testing.T) {
 }
 
 func TestDisplay(t *testing.T) {
-	grid := NewGrid(6)
-	grid.data[0][1] = true
-	grid.data[1][0] = true
-	grid.data[2][2] = true
+	grid := NewGrid(6, 0, 1, 1, 0, 2, 2)
+	// grid.data[0][1] = true
+	// grid.data[1][0] = true
+	// grid.data[2][2] = true
 	expected := ".*....\n*.....\n..*...\n......\n......\n......\n"
 	result := Display(grid)
 	if result != expected {
@@ -43,14 +43,28 @@ func TestDisplay(t *testing.T) {
 	}
 }
 
-func TestCountAliveNeighbour_Corner(t *testing.T) {
-	grid := NewGrid(3)
-	grid.data[0][1] = true
-	grid.data[1][0] = true
-	grid.data[1][1] = true
+func TestCountAliveNeighbour_TopLeftCorner(t *testing.T) {
+	grid := NewGrid(3, 0, 0, 0, 1)
 
 	aliveCount := CountAliveNeighbour(grid, 0, 0)
-	expected := uint8(3)
+	expected := uint8(1)
+
+	if aliveCount != expected {
+		t.Errorf("Expected %d but got %d", expected, aliveCount)
+	}
+
+	grid = NewGrid(3, 0, 0, 0, 1, 1, 0)
+
+	aliveCount = CountAliveNeighbour(grid, 0, 0)
+	expected = uint8(2)
+
+	if aliveCount != expected {
+		t.Errorf("Expected %d but got %d", expected, aliveCount)
+	}
+	grid = NewGrid(3, 0, 0, 0, 1, 1, 0, 1, 1)
+
+	aliveCount = CountAliveNeighbour(grid, 0, 0)
+	expected = uint8(3)
 
 	if aliveCount != expected {
 		t.Errorf("Expected %d but got %d", expected, aliveCount)
