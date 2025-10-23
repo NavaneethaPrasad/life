@@ -7,6 +7,13 @@ type Grid struct {
 	data [][]bool
 }
 
+func b2i(b bool) int {
+	if b {
+		return 1
+	}
+	return 0
+}
+
 func NewGrid(size uint8, live ...int) Grid {
 	grid := make([][]bool, size) //Create outer slice
 	for i := range grid {
@@ -49,28 +56,22 @@ func CountAliveNeighbour(grid Grid, x, y uint8) uint8 {
 	count := 0
 	//corner cell (0,0)
 	if x == 0 && y == 0 {
-		if grid.data[x][y+1] {
-			count += 1
-		}
-		if grid.data[x][y+1] {
-			count += 1
-		}
-		if grid.data[x+1][y+1] {
-			count += 1
-		}
+		count += b2i(grid.data[x][y+1])
+		count += b2i(grid.data[x+1][y])
+		count += b2i(grid.data[x+1][y+1])
 	}
 	return uint8(count)
 }
 func main() {
-	grid := NewGrid(6)
-	grid.data[0][1] = true
-	grid.data[1][0] = true
-	grid.data[2][2] = true
+	grid := NewGrid(6, 0, 1, 1, 0, 2, 2)
+	// grid.data[0][1] = true
+	// grid.data[1][0] = true
+	// grid.data[2][2] = true
 	// //Set some cell as alive
-	// fmt.Println(grid.data)
+	fmt.Println(grid.data)
 	fmt.Println(CountAliveNeighbour(grid, 0, 0))
 	// for {
-	// 	nextGeneration := RunGeneration(grid)
-	// 	fmt.Println(Display(nextGeneration))
+	nextGeneration := RunGeneration(grid)
+	fmt.Println(Display(nextGeneration))
 	// }
 }
