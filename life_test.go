@@ -367,3 +367,11 @@ func TestCountAliveNeighbour_Middle(t *testing.T) {
 		t.Errorf("Expected %d alive neighbours, but got %d", expected, aliveCount)
 	}
 }
+
+func TestRunGeneration_Rule1(t *testing.T) {
+	grid := NewGrid(3, 1, 1)
+	nextGen := RunGeneration(grid)
+	if nextGen.data[1][1] {
+		t.Error("Expected cell (1,1) to die due to underpopulation, but it's still alive")
+	}
+}
