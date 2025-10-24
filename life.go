@@ -1,6 +1,9 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"time"
+)
 
 type Grid struct {
 	size int
@@ -46,9 +49,6 @@ func Display(g Grid) string {
 }
 
 func RunGeneration(g Grid) Grid {
-	//Loop through all cells
-	//Count alive neighbours
-	//Apply rules to find next generation
 	ret := NewGrid(uint8(g.size))
 	for i := 0; i < g.size; i++ {
 		for j := 0; j < g.size; j++ {
@@ -154,15 +154,14 @@ func CountAliveNeighbour(grid Grid, x, y uint8) uint8 {
 		b2i(grid.data[x-1][y-1]))
 }
 func main() {
-	grid := NewGrid(3, 1, 1, 0, 1, 2, 1, 1, 0, 1, 2)
-	// grid.data[0][1] = true
-	// grid.data[1][0] = true
-	// grid.data[2][2] = true
-	// //Set some cell as alive
-	fmt.Println(grid.data)
-	fmt.Println(CountAliveNeighbour(grid, 1, 1))
-	// for {
-	nextGeneration := RunGeneration(grid)
-	fmt.Println(Display(nextGeneration))
-	// }
+	grid := NewGrid(20, 1, 2, 2, 3, 3, 1, 3, 2, 3, 3)
+
+	fmt.Print(Display(grid))
+
+	for {
+		fmt.Print("\033[H\033[2J") //clear screen
+		fmt.Print(Display(grid))
+		time.Sleep(1 * time.Second)
+		grid = RunGeneration(grid)
+	}
 }
