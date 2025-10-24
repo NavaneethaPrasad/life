@@ -159,7 +159,7 @@ func main() {
 	fmt.Print(Display(grid))
 
 	for {
-		fmt.Print("\033[H\033[2J") //clear screen
+		fmt.Print("\033[H\033[2J\033[3J") //clear screen
 		fmt.Print(Display(grid))
 		time.Sleep(1 * time.Second)
 		grid = RunGeneration(grid)
