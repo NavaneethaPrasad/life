@@ -49,7 +49,19 @@ func RunGeneration(g Grid) Grid {
 	//Loop through all cells
 	//Count alive neighbours
 	//Apply rules to find next generation
-	return g
+	ret := NewGrid(uint8(g.size))
+	for i := 0; i < g.size; i++ {
+		for j := 0; j < g.size; j++ {
+			aliveNeighbour := CountAliveNeighbour(g, uint8(i), uint8(j))
+			cell := g.data[i][j]
+			if cell {
+				if aliveNeighbour < 2 {
+					ret.data[i][j] = false
+				}
+			}
+		}
+	}
+	return ret
 }
 
 func CountAliveNeighbour(grid Grid, x, y uint8) uint8 {
