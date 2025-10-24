@@ -55,10 +55,19 @@ func RunGeneration(g Grid) Grid {
 			aliveNeighbour := CountAliveNeighbour(g, uint8(i), uint8(j))
 			cell := g.data[i][j]
 			if cell {
+				// Rule 1 & 3: Underpopulation or Overpopulation
 				if aliveNeighbour < 2 || aliveNeighbour > 3 {
 					ret.data[i][j] = false
+					// Rule 2: Lives on to the next generation
 				} else if aliveNeighbour == 2 || aliveNeighbour == 3 {
 					ret.data[i][j] = true
+				}
+			} else {
+				// Rule 4: Reproduction
+				if aliveNeighbour == 3 {
+					ret.data[i][j] = true
+				} else {
+					ret.data[i][j] = false
 				}
 			}
 		}
