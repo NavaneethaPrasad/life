@@ -43,6 +43,15 @@ func TestDisplay(t *testing.T) {
 	}
 }
 
+func TestCountSingleGrid(t *testing.T) {
+	grid := NewGrid(1)
+	aliveCount := CountAliveNeighbour(grid, 0, 0)
+	expected := uint8(0)
+	if aliveCount != expected {
+		t.Errorf("Expected %d but got %d!\n", expected, aliveCount)
+	}
+
+}
 func TestCountAliveNeighbour_TopLeftCorner(t *testing.T) {
 	grid := NewGrid(3, 0, 0, 0, 1)
 
