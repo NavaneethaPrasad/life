@@ -57,6 +57,8 @@ func RunGeneration(g Grid) Grid {
 			if cell {
 				if aliveNeighbour < 2 {
 					ret.data[i][j] = false
+				} else if aliveNeighbour == 2 || aliveNeighbour == 3 {
+					ret.data[i][j] = true
 				}
 			}
 		}
