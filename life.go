@@ -55,7 +55,7 @@ func RunGeneration(g Grid) Grid {
 			aliveNeighbour := CountAliveNeighbour(g, uint8(i), uint8(j))
 			cell := g.data[i][j]
 			if cell {
-				if aliveNeighbour < 2 {
+				if aliveNeighbour < 2 || aliveNeighbour > 3 {
 					ret.data[i][j] = false
 				} else if aliveNeighbour == 2 || aliveNeighbour == 3 {
 					ret.data[i][j] = true
@@ -145,13 +145,13 @@ func CountAliveNeighbour(grid Grid, x, y uint8) uint8 {
 		b2i(grid.data[x-1][y-1]))
 }
 func main() {
-	grid := NewGrid(6, 0, 1, 1, 0, 2, 2)
+	grid := NewGrid(3, 1, 1, 0, 1, 2, 1, 1, 0, 1, 2)
 	// grid.data[0][1] = true
 	// grid.data[1][0] = true
 	// grid.data[2][2] = true
 	// //Set some cell as alive
 	fmt.Println(grid.data)
-	fmt.Println(CountAliveNeighbour(grid, 0, 0))
+	fmt.Println(CountAliveNeighbour(grid, 1, 1))
 	// for {
 	nextGeneration := RunGeneration(grid)
 	fmt.Println(Display(nextGeneration))
