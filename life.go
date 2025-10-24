@@ -53,85 +53,82 @@ func RunGeneration(g Grid) Grid {
 }
 
 func CountAliveNeighbour(grid Grid, x, y uint8) uint8 {
-	count := 0
 	s := uint8(grid.size) - 1
+	if grid.size == 1 {
+		return (0)
+	}
 	//TopLeftCorner
 	if x == 0 && y == 0 {
-		count += b2i(grid.data[x][y+1])
-		count += b2i(grid.data[x+1][y])
-		count += b2i(grid.data[x+1][y+1])
+		return uint8(b2i(grid.data[x][y+1]) +
+			b2i(grid.data[x+1][y]) +
+			b2i(grid.data[x+1][y+1]))
 	}
 
 	//TopRightCorner
 	if x == 0 && y == s {
-		count += b2i(grid.data[x][y-1])
-		count += b2i(grid.data[x+1][y])
-		count += b2i(grid.data[x+1][y-1])
+		return uint8(b2i(grid.data[x][y-1]) +
+			b2i(grid.data[x+1][y]) +
+			b2i(grid.data[x+1][y-1]))
 	}
 
 	//BottomLeftCorner
 	if x == s && y == 0 {
-		count += b2i(grid.data[x-1][y])
-		count += b2i(grid.data[x][y+1])
-		count += b2i(grid.data[x-1][y+1])
+		return uint8(b2i(grid.data[x-1][y]) +
+			b2i(grid.data[x][y+1]) +
+			b2i(grid.data[x-1][y+1]))
 	}
 
 	//BottomRightCorner
 	if x == s && y == s {
-		count += b2i(grid.data[x][y-1])
-		count += b2i(grid.data[x-1][y])
-		count += b2i(grid.data[x-1][y-1])
+		return uint8(b2i(grid.data[x][y-1]) +
+			b2i(grid.data[x-1][y]) +
+			b2i(grid.data[x-1][y-1]))
 	}
 
 	//Top Edge
-	if x == 0 && y > 0 && y < s {
-		count += b2i(grid.data[x][y-1])
-		count += b2i(grid.data[x+1][y-1])
-		count += b2i(grid.data[x+1][y])
-		count += b2i(grid.data[x+1][y+1])
-		count += b2i(grid.data[x][y+1])
+	if x == 0 {
+		return uint8(b2i(grid.data[x][y-1]) +
+			b2i(grid.data[x+1][y-1]) +
+			b2i(grid.data[x+1][y]) +
+			b2i(grid.data[x+1][y+1]) +
+			b2i(grid.data[x][y+1]))
 	}
 
 	//Left Edge
-	if y == 0 && x > 0 && x < s {
-		count += b2i(grid.data[x+1][y])
-		count += b2i(grid.data[x+1][y+1])
-		count += b2i(grid.data[x][y+1])
-		count += b2i(grid.data[x-1][y+1])
-		count += b2i(grid.data[x-1][y])
+	if y == 0 {
+		return uint8(b2i(grid.data[x+1][y]) +
+			b2i(grid.data[x+1][y+1]) +
+			b2i(grid.data[x][y+1]) +
+			b2i(grid.data[x-1][y+1]) +
+			b2i(grid.data[x-1][y]))
 	}
 
 	//Bottom Edge
-	if x == s && y > 0 && y < s {
-		count += b2i(grid.data[x][y+1])
-		count += b2i(grid.data[x-1][y+1])
-		count += b2i(grid.data[x-1][y])
-		count += b2i(grid.data[x-1][y-1])
-		count += b2i(grid.data[x][y-1])
+	if x == s {
+		return uint8(b2i(grid.data[x][y+1]) +
+			b2i(grid.data[x-1][y+1]) +
+			b2i(grid.data[x-1][y]) +
+			b2i(grid.data[x-1][y-1]) +
+			b2i(grid.data[x][y-1]))
 	}
 
 	//Right Edge
 	if y == s && x > 0 && x < s {
-		count += b2i(grid.data[x-1][y])
-		count += b2i(grid.data[x-1][y-1])
-		count += b2i(grid.data[x][y-1])
-		count += b2i(grid.data[x+1][y-1])
-		count += b2i(grid.data[x+1][y])
-		return uint8(count)
+		return uint8(b2i(grid.data[x-1][y]) +
+			b2i(grid.data[x-1][y-1]) +
+			b2i(grid.data[x][y-1]) +
+			b2i(grid.data[x+1][y-1]) +
+			b2i(grid.data[x+1][y]))
 	}
 	//Middle
-	if x > 0 && x < s && y > 0 && y < s {
-		count += b2i(grid.data[x][y-1])
-		count += b2i(grid.data[x+1][y-1])
-		count += b2i(grid.data[x+1][y])
-		count += b2i(grid.data[x+1][y+1])
-		count += b2i(grid.data[x][y+1])
-		count += b2i(grid.data[x-1][y+1])
-		count += b2i(grid.data[x-1][y])
-		count += b2i(grid.data[x-1][y-1])
-	}
-
-	return uint8(count)
+	return uint8(b2i(grid.data[x][y-1]) +
+		b2i(grid.data[x+1][y-1]) +
+		b2i(grid.data[x+1][y]) +
+		b2i(grid.data[x+1][y+1]) +
+		b2i(grid.data[x][y+1]) +
+		b2i(grid.data[x-1][y+1]) +
+		b2i(grid.data[x-1][y]) +
+		b2i(grid.data[x-1][y-1]))
 }
 func main() {
 	grid := NewGrid(6, 0, 1, 1, 0, 2, 2)
