@@ -383,3 +383,11 @@ func TestRunGeneration_Rule2(t *testing.T) {
 		t.Error("Expected middle cell (1,1) to survive with 2 neighbors, but it died")
 	}
 }
+
+func TestRunGeneration_Rule3(t *testing.T) {
+	grid := NewGrid(3, 1, 1, 1, 0, 0, 1, 1, 2, 0, 2, 2, 1)
+	nextGen := RunGeneration(grid)
+	if nextGen.data[1][1] {
+		t.Error("Expected cell (1,1) to die due to overpopulation, but it's alive")
+	}
+}
